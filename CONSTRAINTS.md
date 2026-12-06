@@ -24,7 +24,7 @@
 - **Typography**:
   - Headers/Greetings: Serif font (e.g., `Playfair Display` or `Lora`).
   - UI/Data: Sans-serif font (e.g., `Inter`).
-- **Dark Mode**: Fully supported and togglable from the Settings menu.
+- **Dark Mode**: Not included in this version. Do not implement it.
 
 ## 4. Color System Strategy
 - **Text**: Use a dark, high-contrast gray/black for readability.

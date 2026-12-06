@@ -13,6 +13,7 @@ A Single Page Application (SPA) for a family calendar API. The app allows users 
 - **Storage**: Save the Bearer token in `localStorage`.
 - **Session Expiry**: If any API request returns `401 Unauthorized`, clear the token and redirect the user to the Landing/Login page automatically.
 - **Logout**: Available in the Settings menu.
+- **First calendar**: A new account has no calendars, and every other endpoint needs a `calendar_id`. After login, call `GET /calendars`. If the list is empty, create one with `POST /calendars` (name: "My calendar"). Use the first calendar of the list for everything. There is no calendar selector in this version.
 
 ## 3. Core Layout & Navigation
 
@@ -23,7 +24,7 @@ A Single Page Application (SPA) for a family calendar API. The app allows users 
     - Mini-calendar (for quick month navigation).
     - Member list (with their assigned pastel color dots).
     - "Upcoming Appointments" list.
-    - **Bottom Left**: Settings button that opens a popover menu upwards (Logout, Dark Mode toggle).
+    - **Bottom Left**: Settings button that opens a popover menu upwards (Logout).
 - **Main Center Area**:
     - **Topbar**: View toggles (Day, Week, Month, List), Date Range Picker, "Highlights only" toggle, and a prominent "+ New Appointment" button.
     - **Main View**: FullCalendar component taking the remaining space.
@@ -60,4 +61,3 @@ A Single Page Application (SPA) for a family calendar API. The app allows users 
 - **Typography**:
     - Headers/Greetings: Serif font (e.g., Playfair Display or Lora).
     - UI/Data: Sans-serif font (e.g., Inter).
-- **Dark Mode**: Fully supported and togglable from the Settings menu.
