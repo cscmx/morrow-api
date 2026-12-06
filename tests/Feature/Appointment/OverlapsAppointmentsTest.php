@@ -129,7 +129,7 @@ it('does not return the appointments of another calendar', function ()
         ->assertJsonCount(0);
 });
 
-it('avoids an appointment collapse with itself while editing', function()
+it('avoids an appointment collide with itself while editing', function()
 {
     $user = User::factory()->create();
     $calendar = Calendar::factory()->create(['user_id' => $user->id]);
@@ -150,4 +150,32 @@ it('avoids an appointment collapse with itself while editing', function()
     $this->getJson('/api/appointments/overlaps?'.$query)
         ->assertStatus(200)
         ->assertJsonCount(0);     
+});
+
+it('still warns about the collisions when editing an appointment', function()
+{
+    $user = User::factory()->create();
+    $calendar = Calendar::factory()->create(['user_id' => $user->id]);
+    $firstAppointment = Appointment::factory()->create([
+        'calendar_id' => $calendar->id,
+        'start_date_time' => '2026-12-01 10:00:00',
+        'end_date_time' => '2026-12-01 11:00:00',
+    ]);
+    $secondAppointment = Appointment::factory()->create([
+        'calendar_id' => $calendar->id,
+        'start_date_time' => '2026-12-01 10:15:00',
+        'end_date_time' => '2026-12-01 11:15:00',
+    ]);
+    Passport::actingAs($user);
+    $query = http_build_query([
+        'calendar_id' => $calendar->id,
+        'start_date_time' => '2026-12-01 10:00:00',
+        'end_date_time' => '2026-12-01 11:00:00',
+        'appointment_id' => $firstAppointment->id,
+    ]);
+
+    $this->getJson('/api/appointments/overlaps?'.$query)
+    ->assertStatus(200)
+        ->assertJsonCount(1)
+        ->assertJsonPath('0.id', $secondAppointment->id);
 });
