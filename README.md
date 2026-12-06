@@ -190,7 +190,7 @@ The names `start` and `end` are the ones FullCalendar sends.
 Returns the appointments of the calendar that overlap the proposed time **or are less than one hour away from it**. 
 An appointment exactly one hour apart does not collide. 
 If `end_date_time` is missing, 30 minutes are assumed. 
-`appointment_id` is accepted but not used yet (see limitations). 
+`appointment_id` is optional. Send the id of the appointment you are editing so it does not collide with itself.
 This endpoint only warns: creating an overlapping appointment is always allowed.
 
 **Example with the seed data**
@@ -263,7 +263,6 @@ Every endpoint has a description and saved example responses.
 
 - Calendar sharing and invitations are not implemented: only the owner has access to a calendar.
 - Registration does not ask for a password confirmation or a password strength rule.
-- When editing an appointment and checking overlaps it returns the appointment itself (as a collision). `appointment_id` is not used yet to leave it out.
 - `is_highlighted` is stored but there is no filter for it yet. Filtering by highlight is planned for the front end.
 
 ## Author
