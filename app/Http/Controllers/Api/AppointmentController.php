@@ -103,14 +103,17 @@ class AppointmentController extends Controller
             $end = Carbon::parse($validatedData['end_date_time']);
         }
     
-        $appointments = $calendar->appointments()
+        $appointmentQuery = $calendar->appointments()
         ->with('members')
         ->where('start_date_time', '<', $end->copy()->addMinutes(self::OVERLAP_MARGIN_MINUTES))
-        ->where('end_date_time', '>', $start->copy()->subMinutes(self::OVERLAP_MARGIN_MINUTES))
-        ->orderBy('start_date_time')
-        ->get();
- 
-        return response()->json($appointments);
+        ->where('end_date_time', '>', $start->copy()->subMinutes(self::OVERLAP_MARGIN_MINUTES));
+        
+        if($request->filled('appointment_id'))
+        {
+            $appointmentQuery->where('id', '!=', $request->appointment_id);
+        }
+
+        return response()->json($appointmentQuery->orderBy('start_date_time')->get());
     }
 
     public function next(Request $request)
