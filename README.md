@@ -56,6 +56,7 @@ php artisan serve
 | `php artisan passport:client --personal --name="Morrow Calendar" --provider=users` | Creates the personal access client Passport needs to issue tokens (once per database). Without the options, it asks for a name (type any) and a user provider (type `users`) |
 | `php artisan serve` | Starts the API at `http://127.0.0.1:8000`. Press Ctrl+C to stop it |
 
+After `php artisan migrate:fresh --seed`, run the `passport:client` command again: the fresh migration deletes the client.
 
 **Seed accounts** (created by the seeders, for local development):
 
