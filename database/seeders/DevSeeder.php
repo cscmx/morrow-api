@@ -35,7 +35,7 @@ class DevSeeder extends Seeder
             [
                 'date_of_birth' => '1990-05-12',
                 'category' => 'person',
-                'color' => '#a5b4fc',
+                'color' => '#A7AADD',
             ]
         );
 
@@ -44,7 +44,7 @@ class DevSeeder extends Seeder
             [
                 'date_of_birth' => '1988-11-03',
                 'category' => 'person',
-                'color' => '#fda4af',
+                'color' => '#7FA2DA',
             ]
         );
 
